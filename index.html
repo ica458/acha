@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf1ff">
+  <title>Info Siswa BK</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#beranda" aria-label="Info Siswa BK, beranda">
+        <span class="brand-mark">BK</span>
+        <span><b>Info Siswa</b><small>Portal informasi sekolah</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <nav id="mainNav">
+        <a class="nav-link active" href="#beranda" data-page="beranda">Beranda</a>
+        <a class="nav-link" href="#pengumuman" data-page="pengumuman">Pengumuman</a>
+        <a class="nav-link" href="#jadwal" data-page="jadwal">Jadwal</a>
+        <a class="nav-link" href="#materi" data-page="materi">Materi</a>
+        <a class="nav-link" href="#kalender" data-page="kalender">Kalender</a>
+      </nav>
+      <div class="top-actions"><span class="status-dot"></span><span>Portal siswa</span></div>
+    </header>
+
+    <main>
+      <section class="hero glass" id="beranda">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="sparkle">✦</span> HALO, SISWA!</span>
+          <h1>Semua info sekolah,<br><span>dalam satu tempat.</span></h1>
+          <p>Temukan pengumuman, jadwal, materi belajar, dan agenda sekolah dengan lebih mudah.</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#pengumuman">Lihat pengumuman <span>↗</span></a>
+            <a class="button button-soft" href="#jadwal">Cek jadwal</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-back"></div><div class="orb orb-front"></div>
+          <div class="floating-card card-note"><span class="mini-icon">✎</span><span><b>Belajar teratur</b><small>Raih targetmu hari ini</small></span></div>
+          <div class="floating-card card-star">✦</div>
+          <div class="book-stack"><i></i><i></i><i></i><b>BK</b></div>
+        </div>
+        <div class="hero-bottom"><span>✧ Semangat belajar dan berkarya</span><span id="todayDate"></span></div>
+      </section>
+
+      <section class="welcome-row">
+        <div><p class="section-kicker">RINGKASAN</p><h2>Informasi hari ini</h2></div>
+        <div class="search-wrap glass"><span>⌕</span><input id="globalSearch" type="search" placeholder="Cari pengumuman atau materi..." aria-label="Cari informasi"><kbd>/</kbd></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan portal">
+        <article class="stat-card glass"><span class="stat-icon lavender">▤</span><div><small>Pengumuman</small><strong id="announcementCount">0</strong><small class="muted">Informasi terbaru</small></div></article>
+        <article class="stat-card glass"><span class="stat-icon peach">◷</span><div><small>Agenda</small><strong id="agendaCount">0</strong><small class="muted">Kegiatan sekolah</small></div></article>
+        <article class="stat-card glass"><span class="stat-icon mint">▣</span><div><small>Materi belajar</small><strong id="materialCount">0</strong><small class="muted">Bahan pembelajaran</small></div></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="main-column">
+          <section class="panel glass" id="pengumuman">
+            <div class="panel-heading"><div><p class="section-kicker">JANGAN TERLEWAT</p><h2>Pengumuman terbaru</h2></div><a class="text-link" href="#semua-pengumuman" id="showAllAnnouncements">Lihat semua <span>→</span></a></div>
+            <div id="announcementList" class="announcement-list"></div>
+          </section>
+          <section class="panel glass" id="jadwal">
+            <div class="panel-heading"><div><p class="section-kicker">ATUR WAKTUMU</p><h2>Jadwal pelajaran</h2></div><span class="pill">Contoh jadwal</span></div>
+            <div class="table-scroll"><table><thead><tr><th>Hari</th><th>Waktu</th><th>Mata pelajaran</th><th>Ruang</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+            <p class="helper-text">Jadwal pada website ini adalah contoh. Sesuaikan dengan jadwal resmi sekolah.</p>
+          </section>
+          <section class="panel glass" id="materi">
+            <div class="panel-heading"><div><p class="section-kicker">BELAJAR KAPAN SAJA</p><h2>Materi pembelajaran</h2></div><a class="text-link" href="#materi">Lihat materi <span>→</span></a></div>
+            <div class="materials-grid" id="materialList"></div>
+          </section>
+        </div>
+        <aside class="side-column">
+          <section class="panel glass calendar-panel" id="kalender">
+            <div class="panel-heading"><div><p class="section-kicker">CATAT TANGGALNYA</p><h2>Kalender agenda</h2></div><span class="calendar-symbol">▦</span></div>
+            <div class="month-row"><button id="prevMonth" aria-label="Bulan sebelumnya">‹</button><b id="monthLabel"></b><button id="nextMonth" aria-label="Bulan berikutnya">›</button></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="agenda-list" id="agendaList"></div>
+          </section>
+          <section class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>Kesuksesan dimulai dari langkah kecil yang dilakukan dengan konsisten.</p>
+            <small>— Catatan hari ini</small>
+            <span class="quote-decoration">✦</span>
+          </section>
+          <section class="panel glass help-panel">
+            <span class="help-icon">♡</span><h3>Butuh bantuan?</h3>
+            <p>Hubungi pihak sekolah atau wali kelas untuk memastikan informasi yang belum jelas.</p>
+            <a href="mailto:info@sekolah.sch.id" class="button button-soft button-full">Hubungi sekolah</a>
+            <small class="helper-text">Ganti alamat email contoh ini dengan kontak resmi sekolah.</small>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel glass all-announcements" id="semua-pengumuman">
+        <div class="panel-heading"><div><p class="section-kicker">ARSIP INFORMASI</p><h2>Semua pengumuman</h2></div></div>
+        <div id="allAnnouncementList" class="announcement-list"></div>
+      </section>
+    </main>
+
+    <footer><div class="footer-brand"><span class="brand-mark">BK</span><b>Info Siswa BK</b></div><p>Portal informasi siswa · Dibuat untuk memudahkan akses informasi sekolah.</p><small>© <span id="year"></span> Info Siswa BK. Pastikan informasi selalu diperbarui.</small></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
