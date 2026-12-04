@@ -1,127 +1,55 @@
-// DATA WEBSITE: ubah bagian ini untuk memperbarui informasi sekolah.
-const announcements = [
-  {day:"04",month:"DES",title:"Pengingat kegiatan belajar",desc:"Siswa diharapkan hadir tepat waktu dan membawa perlengkapan belajar sesuai jadwal.",category:"Informasi"},
-  {day:"06",month:"DES",title:"Pembaruan informasi kelas",desc:"Periksa kembali informasi dari wali kelas untuk mengetahui perubahan kegiatan.",category:"Pengingat"},
-  {day:"09",month:"DES",title:"Jaga kebersihan lingkungan",desc:"Mari menjaga kebersihan kelas dan area sekolah bersama-sama.",category:"Kegiatan"}
-];
-
-const schedule = [
-  ["Senin","07.00–08.30","Bahasa Indonesia","Kelas"],
-  ["Senin","08.30–10.00","Matematika","Kelas"],
-  ["Selasa","07.00–08.30","Bahasa Inggris","Kelas"],
-  ["Selasa","08.30–10.00","Produktif Kejuruan","Lab"],
-  ["Rabu","07.00–08.30","Pendidikan Pancasila","Kelas"],
-  ["Kamis","07.00–08.30","PJOK","Lapangan"],
-  ["Jumat","07.00–08.00","Kegiatan keagamaan","Aula"]
-];
-
 const materials = [
-  {icon:"▤",title:"Bahasa Indonesia",desc:"Catatan dan bahan belajar Bahasa Indonesia.",url:"#",label:"Buka materi"},
-  {icon:"✎",title:"Matematika",desc:"Kumpulan materi dan latihan matematika.",url:"#",label:"Buka materi"},
-  {icon:"⚗",title:"Materi Kejuruan",desc:"Bahan belajar sesuai program keahlian.",url:"#",label:"Buka materi"},
-  {icon:"◎",title:"Bahasa Inggris",desc:"Materi vocabulary dan percakapan.",url:"#",label:"Buka materi"},
-  {icon:"✦",title:"Pendidikan Pancasila",desc:"Ringkasan materi pembelajaran.",url:"#",label:"Buka materi"},
-  {icon:"＋",title:"Materi lainnya",desc:"Tambahkan tautan materi dari guru.",url:"#",label:"Atur tautan"}
+ {id:1,category:"Farmakologi",icon:"💊",title:"Pengantar Farmakologi",desc:"Mengenal pengertian obat, farmakologi, dan istilah dasar.",sections:[["Apa itu farmakologi?","Farmakologi adalah ilmu yang mempelajari obat, termasuk asal, sifat, cara kerja, manfaat, dan efeknya pada makhluk hidup."],["Istilah dasar","Obat: zat yang digunakan untuk pencegahan, pengobatan, atau membantu diagnosis sesuai ketentuan. Efek terapi: efek yang diharapkan. Efek samping: efek lain yang dapat muncul selain efek utama."],["Hal yang perlu diingat","Penggunaan obat harus mengikuti aturan dan informasi resmi. Jangan menentukan pilihan atau dosis obat sendiri tanpa arahan tenaga kesehatan yang berwenang."]]},
+ {id:2,category:"Farmakologi",icon:"🧾",title:"Penggolongan Obat",desc:"Mengenal kelompok obat dan penandaan pada kemasan.",sections:[["Mengapa obat digolongkan?","Penggolongan membantu membedakan aturan penyerahan, penggunaan, dan pengawasan obat."],["Kelompok yang dipelajari","Dalam pembelajaran dasar, siswa dapat mengenal obat bebas, obat bebas terbatas, obat keras, serta kelompok khusus seperti narkotika dan psikotropika."],["Perhatikan penandaan","Pelajari simbol dan keterangan pada kemasan melalui buku atau sumber resmi BPOM. Penandaan bukan pengganti membaca aturan pakai dan informasi produk."]]},
+ {id:3,category:"Farmakologi",icon:"🫀",title:"Farmakokinetika Dasar",desc:"Memahami perjalanan obat di dalam tubuh melalui ADME.",sections:[["Empat proses ADME","Absorpsi: proses masuknya obat ke sirkulasi. Distribusi: penyebaran obat ke jaringan. Metabolisme: perubahan kimia obat di dalam tubuh. Ekskresi: pengeluaran obat atau hasil metabolisme."],["Mengapa penting?","ADME membantu menjelaskan mengapa setiap obat memiliki karakteristik kerja dan lama keberadaan di tubuh yang berbeda."],["Ingat","Pembahasan ini adalah konsep dasar. Keputusan terapi dan dosis merupakan kewenangan tenaga kesehatan sesuai kompetensinya."]]},
+ {id:4,category:"Farmasetika",icon:"🧴",title:"Bentuk Sediaan Obat",desc:"Mengenal bentuk padat, cair, semi-padat, dan sediaan khusus.",sections:[["Sediaan padat","Contohnya tablet, kapsul, serbuk, dan granul."],["Sediaan cair dan semi-padat","Contoh sediaan cair antara lain larutan, suspensi, dan emulsi. Contoh semi-padat antara lain salep, krim, dan gel."],["Pemilihan bentuk sediaan","Bentuk sediaan berkaitan dengan karakteristik zat aktif, tujuan penggunaan, dan kebutuhan pasien. Penggunaannya harus sesuai petunjuk produk dan tenaga kesehatan."]]},
+ {id:5,category:"Farmasetika",icon:"⚗️",title:"Dasar Peracikan dan Alat",desc:"Mengenal alat laboratorium farmasi dan fungsinya secara umum.",sections:[["Contoh alat","Mortir dan stamper digunakan untuk menghaluskan atau mencampur bahan sesuai prosedur. Gelas ukur membantu mengukur volume cairan. Timbangan digunakan untuk pengukuran massa."],["Keselamatan kerja","Gunakan alat pelindung diri sesuai instruksi, jaga kebersihan area kerja, beri label bahan, dan ikuti SOP laboratorium."],["Penting","Praktik peracikan hanya dilakukan di bawah pengawasan guru atau pembimbing dengan prosedur resmi."]]},
+ {id:6,category:"Kimia Farmasi",icon:"🧪",title:"Larutan dan Konsentrasi",desc:"Pengertian larutan, pelarut, zat terlarut, dan konsentrasi.",sections:[["Pengertian","Larutan adalah campuran homogen yang terdiri dari pelarut dan zat terlarut."],["Istilah penting","Pelarut adalah komponen yang melarutkan. Zat terlarut adalah komponen yang dilarutkan. Konsentrasi menyatakan banyaknya zat terlarut dalam sejumlah larutan atau pelarut."],["Satuan konsentrasi","Contoh satuan yang dipelajari antara lain persen, molaritas, dan bagian per sejuta (ppm). Pastikan memahami satuan sebelum mengerjakan soal." ]]},
+ {id:7,category:"Kimia Farmasi",icon:"🧬",title:"Karbohidrat, Protein, dan Lemak",desc:"Mengenal tiga kelompok senyawa penting dalam biokimia.",sections:[["Karbohidrat","Karbohidrat merupakan senyawa organik yang berperan sebagai sumber energi. Contohnya glukosa, sukrosa, dan pati."],["Protein","Protein tersusun dari asam amino dan memiliki fungsi beragam, misalnya sebagai enzim, struktur, dan pengangkut zat."],["Lemak","Lemak atau lipid merupakan kelompok senyawa yang umumnya tidak larut dalam air. Fungsinya antara lain sebagai cadangan energi dan komponen membran sel."]]},
+ {id:8,category:"Kimia Farmasi",icon:"🔗",title:"Polimer",desc:"Pengertian polimer, monomer, dan contoh pemanfaatannya.",sections:[["Pengertian","Polimer adalah molekul besar yang tersusun dari unit-unit berulang yang disebut monomer."],["Jenis polimer","Polimer dapat dibedakan berdasarkan asalnya menjadi polimer alam dan sintetis. Contoh polimer alam adalah selulosa dan protein; contoh sintetis antara lain polietilena."],["Dalam bidang farmasi","Bahan polimer dapat dimanfaatkan sebagai bahan pembentuk, pengental, penyalut, atau pengatur pelepasan dalam formulasi tertentu. Pemilihan bahan mengikuti standar dan formulasi yang berlaku."]]},
+ {id:9,category:"Farmakognosi",icon:"🌿",title:"Pengantar Farmakognosi",desc:"Mempelajari bahan alam yang digunakan sebagai bahan obat.",sections:[["Pengertian","Farmakognosi adalah bidang ilmu yang mempelajari bahan alam, terutama yang berasal dari tumbuhan, hewan, dan mineral, yang berkaitan dengan bahan obat."],["Simplisia","Simplisia adalah bahan alam yang digunakan sebagai bahan obat dan belum mengalami pengolahan lebih lanjut, kecuali proses sederhana tertentu seperti pengeringan."],["Mutu bahan","Identitas, kebersihan, penyimpanan, dan mutu bahan harus diperhatikan. Tidak semua bahan alami otomatis aman digunakan."]]},
+ {id:10,category:"Farmakognosi",icon:"🍃",title:"Simplisia dan Bagian Tumbuhan",desc:"Mengenal contoh simplisia berdasarkan bagian tanaman.",sections:[["Berdasarkan bagian tanaman","Daun (folium), akar (radix), rimpang (rhizoma), kulit batang (cortex), bunga (flos), buah (fructus), dan biji (semen)."],["Contoh pengenalan","Daun merupakan bagian tumbuhan yang dapat menjadi bahan simplisia. Rimpang adalah batang yang tumbuh mendatar di bawah atau dekat permukaan tanah."],["Catatan","Identifikasi bahan harus tepat dan menggunakan sumber pembelajaran yang dapat dipercaya. Jangan mengonsumsi tanaman yang belum teridentifikasi dengan benar."]]},
+ {id:11,category:"Perbekalan Farmasi",icon:"📦",title:"Penyimpanan Obat",desc:"Prinsip dasar penyimpanan dan menjaga mutu perbekalan farmasi.",sections:[["Tujuan penyimpanan","Menjaga mutu, keamanan, dan ketersediaan obat selama penyimpanan."],["Hal yang diperhatikan","Ikuti kondisi penyimpanan pada label, perhatikan suhu, kelembapan, cahaya, kebersihan, dan keamanan tempat penyimpanan."],["Pengelolaan stok","Penerapan prinsip seperti FEFO (First Expired, First Out) membantu memprioritaskan produk dengan tanggal kedaluwarsa lebih dekat untuk dikeluarkan lebih dahulu sesuai prosedur."]]},
+ {id:12,category:"Perbekalan Farmasi",icon:"🗂️",title:"Administrasi Perbekalan Farmasi",desc:"Mengenal pencatatan stok, penerimaan, dan pemeriksaan barang.",sections:[["Penerimaan","Barang yang diterima perlu diperiksa kesesuaian jenis, jumlah, kondisi kemasan, nomor bets, dan tanggal kedaluwarsa berdasarkan dokumen serta SOP."],["Pencatatan stok","Pencatatan membantu mengetahui persediaan masuk, keluar, dan sisa stok."],["Ketelitian","Jika ditemukan ketidaksesuaian atau kerusakan, laporkan kepada penanggung jawab dan ikuti prosedur tempat praktik."]]}
 ];
 
-const events = [
-  {date:"2026-12-06",title:"Pengingat belajar",detail:"Persiapkan perlengkapan sekolah"},
-  {date:"2026-12-09",title:"Kegiatan kebersihan",detail:"Bersih-bersih lingkungan kelas"},
-  {date:"2026-12-15",title:"Evaluasi pembelajaran",detail:"Periksa pengumuman resmi sekolah"}
-];
+const grid = document.getElementById("materialsGrid");
+const search = document.getElementById("searchInput");
+const empty = document.getElementById("emptyState");
+let activeFilter = "Semua";
 
-const $ = (selector) => document.querySelector(selector);
-const announcementMarkup = (item) => `
-  <article class="announcement-item">
-    <div class="announcement-date"><b>${item.day}</b><small>${item.month}</small></div>
-    <div class="announcement-text"><h3>${item.title}</h3><p>${item.desc}</p><span class="tag">${item.category}</span></div>
-  </article>`;
+function render(){
+ const term = search.value.trim().toLowerCase();
+ const shown = materials.filter(m => (activeFilter === "Semua" || m.category === activeFilter) &&
+   (m.title+" "+m.desc+" "+m.category+" "+m.sections.map(s=>s.join(" ")).join(" ")).toLowerCase().includes(term));
+ grid.innerHTML = shown.map(m => `
+  <article class="material-card">
+   <div class="card-top"><span class="card-icon">${m.icon}</span><span class="card-tag">${m.category}</span></div>
+   <h3>${m.title}</h3><p>${m.desc}</p>
+   <button class="read-link" data-id="${m.id}">Baca materi <span>→</span></button>
+  </article>`).join("");
+ empty.hidden = shown.length !== 0;
+ document.getElementById("totalMateri").textContent = materials.length;
+}
+document.getElementById("filters").addEventListener("click", e=>{
+ const btn=e.target.closest("button[data-filter]"); if(!btn)return;
+ activeFilter=btn.dataset.filter;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+ render();
+});
+search.addEventListener("input",render);
 
-function renderAnnouncements(list = announcements) {
-  const markup = list.length ? list.map(announcementMarkup).join("") : '<div class="empty-state">Informasi tidak ditemukan.</div>';
-  $("#announcementList").innerHTML = markup;
-  $("#allAnnouncementList").innerHTML = markup;
-}
-function renderSchedule() {
-  $("#scheduleBody").innerHTML = schedule.map(row => `<tr>${row.map(cell=>`<td>${cell}</td>`).join("")}</tr>`).join("");
-}
-function renderMaterials() {
-  $("#materialList").innerHTML = materials.map(item => `
-    <article class="material-card"><span class="material-icon">${item.icon}</span><h3>${item.title}</h3><p>${item.desc}</p><a href="${item.url}" data-material="${item.title}">${item.label} →</a></article>
-  `).join("");
-}
-function updateCounts() {
-  $("#announcementCount").textContent = announcements.length;
-  $("#agendaCount").textContent = events.length;
-  $("#materialCount").textContent = materials.length;
-}
-
-let calendarDate = new Date();
-let selectedDate = new Date();
-const monthNames = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-function dateKey(date) {
-  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
-}
-function renderCalendar() {
-  const year = calendarDate.getFullYear(), month = calendarDate.getMonth();
-  $("#monthLabel").textContent = `${monthNames[month]} ${year}`;
-  const firstDay = new Date(year,month,1).getDay();
-  const days = new Date(year,month+1,0).getDate();
-  const todayKey = dateKey(new Date());
-  const headers = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d=>`<span>${d}</span>`).join("");
-  let cells = "";
-  for(let i=0;i<firstDay;i++) cells += "<span></span>";
-  for(let d=1;d<=days;d++){
-    const date = new Date(year,month,d), key = dateKey(date);
-    const classes = [key===todayKey?"today":"",key===dateKey(selectedDate)?"selected":"",events.some(e=>e.date===key)?"has-event":""].filter(Boolean).join(" ");
-    cells += `<button class="${classes}" data-date="${key}" aria-label="${d} ${monthNames[month]}">${d}</button>`;
-  }
-  $("#calendarGrid").innerHTML = headers + cells;
-  renderAgenda(dateKey(selectedDate));
-}
-function renderAgenda(key) {
-  const dayEvents = events.filter(e=>e.date===key);
-  const date = new Date(`${key}T12:00:00`);
-  $("#agendaList").innerHTML = `<h3>${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}</h3>` +
-    (dayEvents.length ? dayEvents.map(e=>`<div class="agenda-entry"><i></i><div><b>${e.title}</b><small>${e.detail}</small></div></div>`).join("") : '<div class="empty-state">Belum ada agenda pada tanggal ini.</div>');
-}
-function showToast(message) {
-  const toast = $("#toast"); toast.textContent = message; toast.classList.add("show");
-  clearTimeout(showToast.timer); showToast.timer = setTimeout(()=>toast.classList.remove("show"),2400);
-}
-
-renderAnnouncements(); renderSchedule(); renderMaterials(); updateCounts(); renderCalendar();
-const now = new Date();
-$("#todayDate").textContent = now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-$("#year").textContent = now.getFullYear();
-
-$("#prevMonth").addEventListener("click",()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()});
-$("#nextMonth").addEventListener("click",()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()});
-$("#calendarGrid").addEventListener("click",e=>{
-  const button=e.target.closest("button[data-date]"); if(!button)return;
-  selectedDate=new Date(`${button.dataset.date}T12:00:00`); calendarDate=new Date(selectedDate); renderCalendar();
+const dialog=document.getElementById("materialDialog");
+grid.addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-id]");if(!btn)return;
+ const m=materials.find(x=>x.id===Number(btn.dataset.id));if(!m)return;
+ document.getElementById("dialogContent").innerHTML=`
+  <span class="dialog-tag">${m.category.toUpperCase()}</span>
+  <h2 class="dialog-title">${m.icon} ${m.title}</h2>
+  <div class="dialog-body">${m.sections.map((s,i)=>`<section><h4>${i+1}. ${s[0]}</h4><p>${s[1]}</p></section>`).join("")}
+  <div class="dialog-note">Gunakan materi ini sebagai pengantar. Cocokkan kembali dengan buku ajar, modul, dan penjelasan guru di sekolah.</div></div>`;
+ dialog.showModal();
 });
-$("#globalSearch").addEventListener("input",e=>{
-  const q=e.target.value.toLowerCase().trim();
-  const filtered=announcements.filter(a=>(a.title+" "+a.desc+" "+a.category).toLowerCase().includes(q));
-  renderAnnouncements(filtered);
-  $("#materialList").querySelectorAll(".material-card").forEach(card=>card.style.display=card.textContent.toLowerCase().includes(q)?"":"none");
-});
-$("#showAllAnnouncements").addEventListener("click",e=>{
-  e.preventDefault(); $("#semua-pengumuman").classList.toggle("visible");
-  if($("#semua-pengumuman").classList.contains("visible")) $("#semua-pengumuman").scrollIntoView({behavior:"smooth"});
-});
-$("#materialList").addEventListener("click",e=>{
-  const link=e.target.closest("a[data-material]"); if(!link)return;
-  if(link.getAttribute("href")==="#"){e.preventDefault();showToast("Tambahkan tautan materi asli di file script.js.");}
-});
-$("#menuToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
-$("#mainNav").addEventListener("click",e=>{
-  if(e.target.closest("a")) $("#mainNav").classList.remove("open");
-});
-const sections=[...document.querySelectorAll("main section[id]")];
-window.addEventListener("scroll",()=>{
-  let current="beranda";
-  sections.forEach(section=>{if(window.scrollY>=section.offsetTop-150)current=section.id});
-  document.querySelectorAll(".nav-link").forEach(link=>link.classList.toggle("active",link.dataset.page===current));
-},{passive:true});
+document.getElementById("closeDialog").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+render();

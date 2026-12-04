@@ -1,0 +1,22 @@
+FARMAEDU — PUSAT MATERI FARMASI
+
+CARA MEMBUKA
+1. Ekstrak file ZIP terlebih dahulu.
+2. Buka folder FarmaEdu_Pusat_Materi.
+3. Klik dua kali file index.html.
+4. Website akan terbuka di browser (Chrome/Edge).
+5. Bisa juga dipindahkan ke HP, lalu buka index.html dengan browser atau unggah ke layanan hosting statis.
+
+ISI WEBSITE
+- 12 ringkasan materi dalam 5 bidang farmasi
+- Pencarian materi
+- Filter kategori
+- Tombol Baca Materi dengan tampilan detail
+- Desain responsif untuk laptop dan HP
+
+CATATAN
+- Website ini bersifat statis dan dapat dibuka tanpa database.
+- Materi adalah ringkasan pengantar, bukan pedoman praktik atau keputusan terapi.
+- Untuk penggunaan resmi di sekolah, mintalah guru memeriksa dan menyetujui materi, lalu sesuaikan dengan kurikulum/modul sekolah.
+- Google Fonts membutuhkan internet; jika offline, website tetap berjalan dengan font pengganti.
+- Jika ingin guru dapat menambah materi dan semua siswa melihat pembaruan yang sama, diperlukan sistem penyimpanan online/backend atau CMS.
